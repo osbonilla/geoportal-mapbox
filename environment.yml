@@ -1,0 +1,18 @@
+name: geoportal
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.13.5
+  - gdal
+  - rasterio
+  - geopandas
+  - matplotlib
+  - numpy
+  - pillow
+  - pip
+  - pip:
+    - fastapi
+    - uvicorn
+    - python-multipart
+    - requests

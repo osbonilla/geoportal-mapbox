@@ -1,0 +1,50 @@
+[
+  {
+    "id": "puntos_1",
+    "name": "Muestreo de Campo Fase 1",
+    "type": "vector",
+    "file": "./processed/puntos_1.geojson",
+    "styleType": "circle",
+    "color": "#ff5555",
+    "visible": false
+  },
+  {
+    "id": "puntos_2",
+    "name": "Muestreo de Campo Fase 2",
+    "type": "vector",
+    "file": "./processed/puntos_2.geojson",
+    "styleType": "circle",
+    "color": "#07DBDB",
+    "visible": false
+  },
+  {
+    "id": "poligono",
+    "name": "Poligono de Campo",
+    "type": "vector",
+    "file": "./processed/poligono.geojson",
+    "styleType": "polygon",
+    "color": "#A707DB",
+    "visible": false
+  },
+  {
+    "id": "temperatura_cruda_11km",
+    "name": "Raster de temperatura original (Enero 2025)",
+    "type": "raster",
+    "folderName": "temperatura_cruda_11km",
+    "visible": false
+  },
+  {
+    "id": "raster_referencia",
+    "name": "Raster del Modelo Digital de Elevación 500 m",
+    "type": "raster",
+    "folderName": "raster_referencia",
+    "visible": false
+  },
+  {
+    "id": "temperatura_downscaled_final",
+    "name": "Raster Downscaling (Enero 2025) ",
+    "type": "raster",
+    "folderName": "temperatura_downscaled_final",
+    "visible": false
+  }
+]
