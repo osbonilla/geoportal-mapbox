@@ -21,7 +21,7 @@ Esta parte implementa la interfaz web interactiva (**frontend**) para visualizar
 ```
 geoportal-mapbox/
 │
-├── raw/                          # Datos de entrada (no se modifican)
+├── raw/                          # Datos de entrada — SÍ en git
 │   ├── colors/                   # Paletas de color para GDAL
 │   │   ├── raster_referencia.txt
 │   │   ├── temperatura_cruda_11km.txt
@@ -31,9 +31,12 @@ geoportal-mapbox/
 │   │   ├── temperatura_cruda_11km.tif
 │   │   └── temperatura_downscaled_final.tif
 │   └── vector/                   # Shapefiles de entrada
+│       ├── poligono.shp  (+ .dbf .prj .shx .cpg)
+│       ├── puntos_1.shp  (+ .dbf .prj .shx .cpg)
+│       └── puntos_2.shp  (+ .dbf .prj .shx .cpg)
 │
-├── processed/                    # Salidas generadas localmente (ignoradas en git)
-│   ├── tiles/                    # ⚠️ Generado por tiles_raster.ipynb — NO en git
+├── processed/                    # ⚠️ Generado localmente — NO en git
+│   ├── tiles/                    # Generado por tiles_raster.ipynb
 │   │   ├── raster_referencia/
 │   │   ├── temperatura_cruda_11km/
 │   │   └── temperatura_downscaled_final/
@@ -41,11 +44,13 @@ geoportal-mapbox/
 │   ├── puntos_1.geojson
 │   └── puntos_2.geojson
 │
-├── scripts/                      # Notebooks de procesamiento
+├── scripts/                      # Notebooks de procesamiento — SÍ en git
 │   ├── prepare_data.ipynb        # 1. Vectores SHP → GeoJSON
-│   ├── colors.ipynb              # 2. Genera paletas de color
+│   ├── colores.ipynb             # 2. Genera paletas de color
 │   └── tiles_raster.ipynb        # 3. GeoTIFFs → Tiles XYZ (gdal2tiles)
 │
+├── config.js                     # ⚠️ TOKEN REAL — NUNCA en git
+├── config.example.js             # Plantilla vacía del token — SÍ en git
 ├── capas.json                    # Configuración centralizada de capas del mapa
 ├── index.html                    # Aplicación web (SPA con Mapbox GL JS)
 ├── environment.yml               # Entorno Conda reproducible
@@ -127,7 +132,18 @@ El comportamiento del mapa está controlado completamente por `capas.json`, sin 
 
 ### Requisito: Token de Mapbox
 
-El archivo `index.html` usa un token de acceso personal (`pk....`) para cargar los mapas base (Satélite, Calles, Relieve 3D). Si el repositorio se clona, debe reemplazarse por un token propio obtenido en [mapbox.com](https://mapbox.com).
+El token **no está hardcodeado** en el HTML — se carga desde `config.js`, que no se incluye en el repositorio. Para configurarlo:
+
+1. Copia la plantilla:
+```bash
+cp config.example.js config.js
+```
+2. Edita `config.js` y pon tu token real de [mapbox.com](https://mapbox.com):
+```javascript
+window.MAPBOX_TOKEN = 'pk.eyJ1...tu_token_aqui...';
+```
+
+> ⚠️ `config.js` está en `.gitignore` — nunca se sube al repositorio.
 
 ### Levantar servidor local
 
@@ -142,20 +158,45 @@ Luego abrir: **http://localhost:8000**
 
 ---
 
-## .gitignore recomendado
+## .gitignore
 
 ```
-# Tiles (volumen alto, se generan localmente)
-processed/tiles/
+# Token de Mapbox (nunca subir)
+config.js
 
-# Archivos GeoJSON procesados (se regeneran con prepare_data.ipynb)
+# Tiles y GeoJSON procesados (se generan localmente)
+processed/tiles/
 processed/*.geojson
 
-# Entornos y caché
-__pycache__/
+# Jupyter
 .ipynb_checkpoints/
-*.pyc
+*/.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Entornos
 .env
+.venv/
+env/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
 ```
 
 ---
